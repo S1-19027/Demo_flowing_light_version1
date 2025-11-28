@@ -47,13 +47,13 @@ void Delay(unsigned int nCount)
 // ????LED??
 void LED_Tick(void)
 {
-   // static uint32_t last_time = 0;
+    static uint32_t last_time = 0;
     
     // ?300ms????LED??
-    //if(Get_Tick() - last_time < 100)
-  //      return;
+    if(Get_Tick() - last_time < 100)
+				return;
     
-    //last_time = Get_Tick();
+    last_time = Get_Tick();
     
     // ?????LED
     GPIOE_BSRR = (1 << 8) | (1 << 9) | (1 << 10) | (1 << 11);
@@ -68,7 +68,7 @@ void LED_Tick(void)
             case 2: GPIOE_BSRR = 1 << 26; break;  // PE10
             case 3: GPIOE_BSRR = 1 << 27; break;  // PE11
         }
-				delay_ms2(100);
+
 				break;
     
 					case 1:
@@ -80,7 +80,7 @@ void LED_Tick(void)
             case 2: GPIOE_BSRR = 1 << 25;  break;  // PE9
             case 3: GPIOE_BSRR = 1 << 24;  break;  // PE8
         }
-				delay_ms2(100);
+
 				break;
     
      case 2:
@@ -102,7 +102,6 @@ void LED_Tick(void)
             GPIOE_BSRR = (1 << (8+16)) | (1 << (11+16));
             break;
             }
-						delay_ms2(100);
             break;
 		
 		}
@@ -242,7 +241,7 @@ void KEY_Init(void)
 		GPIOB_CRL |=(0x08<<24);// PB.6上拉输入	
 		GPIOB_BSRR = (1<< 6);
 }
-//需要长按按钮才能改变灯闪烁的状态，而不是按一下就改变，如何修改？目标参考Demo-SysTick
+
 u8 KEY_Scan(void)
 {	 
 
@@ -253,7 +252,7 @@ u8 KEY_Scan(void)
   		key_1=1;
 	if(key_1==1)
 	{
-		delay_ms(10);//去抖动 
+		delay_ms(100);//去抖动 
 		if(GPIOB_IDR & 0x40)
 			key_1=0;
 
